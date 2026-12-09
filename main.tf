@@ -9,5 +9,13 @@ resource "aws_dx_hosted_private_virtual_interface_accepter" "dx_hosted_private_v
   tags                             = each.value.tags
   tags_all                         = each.value.tags_all
   vpn_gateway_id                   = each.value.vpn_gateway_id
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+    }
+  }
 }
 

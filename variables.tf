@@ -11,6 +11,9 @@ Optional:
     - tags
     - tags_all
     - vpn_gateway_id
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
 EOT
 
   type = map(object({
@@ -22,6 +25,10 @@ EOT
     tags                             = optional(map(string))
     tags_all                         = optional(map(string))
     vpn_gateway_id                   = optional(string)
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
